@@ -1,0 +1,54 @@
+spring:
+  dev: true # 开发模式开启
+  saveLog: true # 操作日志不写入数据库
+  scheduled:
+    cluster: false #定时任务集群模式,为true时，集群模式，为false时，单机模式
+
+  # 开发环境数据库
+  datasource:
+    dynamic:
+      primary: master
+      strict: false
+      datasource:
+        master:
+          url: jdbc:postgresql://db1:15432/easy_etl?currentSchema=public&stringtype=unspecified&ApplicationName=EasyETL
+          username: postgres
+          password: qr7bpcEnefQCeUKMRNvY
+          driver-class-name: org.postgresql.Driver
+          type: com.alibaba.druid.pool.DruidDataSource
+
+  # Redis配置（Spring Boot 3 前缀：spring.data.redis）
+  data:
+    redis:
+      database: 1
+      host: db1
+      port: 6379
+      password: Redis@2026_Str0ng
+
+  # 文件上传配置 (本地Windows路径)
+  servlet:
+    path:
+      chunk: D:\\IdeaWorks\\BigDataETL\\BigDataETL\\file\\chunk
+      save: D:\\IdeaWorks\\BigDataETL\\BigDataETL\\file\\file
+      fileHost: http://localhost:1333
+    multipart:
+      enabled: true
+      max-file-size: 5MB
+
+  # Zookeeper配置
+  zookeeper:
+    address: db1:2181
+
+# 其它配置
+configurer:
+  server:
+    type: 1
+  security:
+    debug: true # 开启调试模式
+    token:
+      refreshClaimName: refreshToken_F1DFA160E81B4BBC91BF40ED8451C0E9
+      refreshExpireTime: 86400000
+# MyBatis-Plus 开发环境开启SQL日志
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl

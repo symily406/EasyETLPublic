@@ -1,0 +1,71 @@
+package com.easy.etl.backup.entity;
+
+import jakarta.validation.constraints.NotEmpty;
+
+import com.easy.etl.batchTask.batchProjectLayerTaskReadField.entity.BatchProjectLayerTaskReadField;
+import org.hibernate.validator.constraints.Length;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableName;
+
+/**
+ * 批处理分层任务来源字段备份-实体类
+ *
+ * @author 邵勇
+ * @table TF_BATCH_PROJECT_LAYER_TASK_READ_FIELD_BACKUP
+ * @time 2024-01-17
+ */
+@TableName(value = "TF_BATCH_PROJECT_LAYER_TASK_READ_FIELD_BACKUP", autoResultMap = true)
+public class BatchProjectLayerTaskReadFieldBackup extends BatchProjectLayerTaskReadField {
+
+    private static final long serialVersionUID = 1492831266398250588L;
+
+    @TableField(value = "BACKUP_READ_FIELD_ID")
+    private String backupReadFieldId;
+
+    @TableField(value = "BACKUP_READ_ID")
+    private String backupReadId;
+
+    @TableField(value = "BACKUP_TASK_ID")
+    private String backupTaskId;
+
+    private Integer isDel;
+
+    public BatchProjectLayerTaskReadFieldBackup() {
+        super();
+    }
+
+    public String getBackupReadFieldId() {
+        return backupReadFieldId;
+    }
+
+    public void setBackupReadFieldId(String backupReadFieldId) {
+        this.backupReadFieldId = backupReadFieldId;
+    }
+
+    public String getBackupReadId() {
+        return backupReadId;
+    }
+
+    public void setBackupReadId(String backupReadId) {
+        this.backupReadId = backupReadId;
+    }
+
+    public String getBackupTaskId() {
+        return backupTaskId;
+    }
+
+    public void setBackupTaskId(String backupTaskId) {
+        this.backupTaskId = backupTaskId;
+    }
+
+    @Override
+    public Integer getIsDel() {
+        return isDel;
+    }
+
+    @Override
+    public void setIsDel(Integer isDel) {
+        this.isDel = isDel;
+    }
+}
+

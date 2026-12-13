@@ -1,0 +1,167 @@
+server:
+  port: 9527
+  servlet:
+    context-path: /system
+  # Undertow服务器配置
+  undertow:
+    io-threads: 4
+    worker-threads: 20
+    buffer-size: 1024
+    direct-buffers: true
+  error:
+    whitelabel:
+      enabled: false
+
+spring:
+  profiles:
+    active: prod # 默认激活开发环境
+  database: postgresql
+  #返回结果长输出长度
+  resultLength: 500
+  #zookeeper配置（address 各 profile 配置，其余统一在此）
+  zookeeper:
+    sessionTimeout: 30000
+    connectionTimeout: 10000
+    isExecute: false
+  #数据源配置（连接信息在各 profile，超时参数统一配置）
+  datasource:
+    timeout: 5000
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+    serialization:
+      write-dates-as-timestamps: false
+  # 默认缓存类型
+  cache:
+    type: redis
+  # Redis连接池配置（连接地址/密码在各 profile，连接池参数统一在此）
+  data:
+    redis:
+      # 项目用的是 spring-boot-starter-data-redis 默认的 Lettuce 客户端，
+      # 连接池参数必须配在 lettuce.pool 下；配在 jedis.pool 下不生效
+      lettuce:
+        pool:
+          max-active: -1
+          max-wait: -1s
+          max-idle: 500
+          min-idle: 50
+
+############## Sa-Token 配置 ##############
+sa-token:
+  # jwt秘钥
+  jwtSecretKey: 9CE7C4FD-679F-4262-B474-FDBDB14AC4DB
+  # token名称
+  tokenName: Access-Token
+  # token有效期，单位s (30分钟)
+  timeout: 1800000
+  # 是否共用一个token
+  isShare: true
+  # token风格
+  tokenStyle: uuid
+  # 是否输出操作日志 (生产环境建议关闭，这里保持原配置)
+  isLog: false
+  # 是否打印版本字符画
+  isPrint: false
+
+mybatis-plus:
+  tenant:
+    #是否开启多租户
+    enable: true
+    #租户字段
+    column: COMPANY_ID
+  mapper-locations: classpath:**/mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    call-setters-on-nulls: true
+  global-config:
+    banner: false
+    db-config:
+      logic-delete-value: 0
+      logic-not-delete-value: 1
+
+# 其它配置
+configurer:
+  token: D3FC1DEB-6E3A-4CCF-80B3-8F4B40077997
+  charset: UTF-8
+  # ods字段配置
+  ods:
+    tablePrefix: ods
+    tableSuffix: pq
+    fieldName: ods_up_time
+    fieldType: varchar
+    columnSize: 256
+    fieldFormat: "{dateFormat('yyyy-MM-dd HH:mm:ss')}"
+    comment: 数据同步时间
+  # 系统中用到的缓存配置
+  cache:
+    staff:
+      name: staffCacheManager
+      prefix: PREFIX_USER_TOKEN
+    staffMenu:
+      name: staffMenuCacheManager
+      prefix: MENU
+    staffRole:
+      name: staffRoleCacheManager
+      prefix: ROLE
+    staffRoleCode:
+      name: staffRoleCodeCacheManager
+      prefix: ROLE_CODE
+    staffFileConfig:
+      name: staffFileCofigCacheManager
+      prefix: FILE_CONFIG
+    captcha:
+      name: captchaCacheManager
+      prefix: PREFIX_CAPTCHA
+    loginCode:
+      name: loginCodeCacheManager
+      prefix: PREFIX_LOGIN_CODE
+    dataScope:
+      name: dataScopeCacheManager
+      prefix: PREFIX_DATA_SCOPE
+    sqlResult:
+      name: sqlResultCacheName
+      prefix: PREFIX_SQL_RESULT
+      expirationTime: 1200
+    dbTableColumn:
+      name: dbTableColumnCacheName
+      prefix: DB_TABLE_COLUMN
+    conf:
+      name: confCacheName
+      prefix: CONF
+  # Api文档
+  api:
+    create: false
+    project:
+      name: SpringBootMybatisAdmin
+      path: E:\\MavenWorks\\SpringBootAdmin\\SpringBootMybatisAdmin\\SpringBootMybatisAdmin
+  # 主键生成配置
+  id:
+    workerId: 1
+    dataCenterId: 1
+  # 定时任务配置
+  scheduled:
+    enable: true
+    cluster: false
+    master: true
+    clearLogDays: 7
+
+# 滑块验证码配置
+aj:
+  captcha:
+    jigsaw: classpath:images/jigsaw
+    pic-click: classpath:images/pic-click
+    cache-type: redis
+    type: default
+    water-mark: EasyEtl
+    slip-offset: 5
+    aes-status: true
+    interference-options: 2
+    font-style: 1
+    font-size: 25
+    history-data-clear-enable: false
+    req-frequency-limit-enable: false
+    req-get-lock-limit: 5
+    req-get-lock-seconds: 360
+    req-get-minute-limit: 30
+    req-check-minute-limit: 60
+    req-verify-minute-limit: 60

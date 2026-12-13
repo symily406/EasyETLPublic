@@ -1,0 +1,78 @@
+server:
+  port: 9627
+  servlet:
+    context-path: /taskExecute
+  # 下面是配置undertow作为服务器的参数
+  undertow:
+    # 设置IO线程数, 它主要执行非阻塞的任务,它们会负责多个连接, 默认设置每个CPU核心一个线程
+    io-threads: 4
+    # 阻塞任务线程池, 当执行类似servlet请求阻塞操作, undertow会从这个线程池中取得线程,它的值设置取决于系统的负载
+    worker-threads: 20
+    # 以下的配置会影响buffer,这些buffer会用于服务器连接的IO操作,有点类似netty的池化内存管理
+    # 每块buffer的空间大小,越小的空间被利用越充分
+    buffer-size: 1024
+    # 是否分配的直接内存
+    direct-buffers: true
+  error:
+    whitelabel:
+      enabled: false
+############## Sa-Token 配置 (文档: https://sa-token.cc) ##############
+spring:
+  profiles:
+    active: prod # 默认激活开发环境
+  timeout: 5000 #连接超时时间
+  database: postgresql
+  #返回结果长输出长度
+  resultLength: 500 #设为-1表示不限制
+  #数据源配置（连接信息在各 profile，超时参数统一配置）
+  datasource:
+    timeout: 5000 #连接超时时间
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+  #缓存配置（统一配置，各 profile 不再重复）
+  cacheType: redis
+  cache:
+    type: redis
+  #redis缓存配置（Spring Boot 3 前缀：spring.data.redis）
+  # 项目用的是 spring-boot-starter-data-redis 默认的 Lettuce 客户端，
+  # 所以连接池参数必须配在 lettuce.pool 下；配在 jedis.pool 下不生效
+  data:
+    redis:
+      lettuce:
+        pool:
+          # 连接池最大连接数（使用负值表示没有限制）
+          max-active: -1
+          # 连接池最大阻塞等待时间（使用负值表示没有限制）
+          max-wait: -1s
+          # 连接池中的最大空闲连接
+          max-idle: 500
+          # 连接池中的最小空闲连接
+          min-idle: 50
+  #zookeeper配置
+  zookeeper:
+    #会话超时时间设置为30000毫秒（30秒）
+    sessionTimeout: 30000
+    #连接超时时间设置为10000毫秒（10秒）
+    connectionTimeout: 10000
+    #是否执行器
+    isExecute: true
+mybatis-plus:
+  mapper-locations: classpath:**/mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    call-setters-on-nulls: true
+  global-config:
+    banner: false
+    db-config:
+      logic-delete-value: 0 # 逻辑已删除值(默认为 0)
+      #系统配置
+      logic-not-delete-value: 1 # 逻辑未删除值(默认为 1)
+#其它配置
+configurer:
+  #服务类型1:服务端,2:执行器
+  server:
+    type: 2
+  #字符串编码
+  charset: UTF-8
+
